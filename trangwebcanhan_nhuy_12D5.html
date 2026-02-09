@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trang web cá nhân học sinh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Baloo 2', cursive;
+      background: #fff7ed;
+      color: #7c2d12;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fde047, #f97316);
+      text-align: center;
+      padding: 60px 20px 70px;
+      position: relative;
+    }
+
+    header h1 { margin: 15px 0 5px; font-size: 30px; }
+    header p { margin: 0; font-size: 16px; }
+    .flag { font-size: 28px; margin-top: 8px; }
+
+    nav {
+      background: #dc2626;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #fde047;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    nav a:hover { transform: scale(1.1); }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 { margin-top: 0; color: #dc2626; }
+
+    .skills span {
+      display: inline-block;
+      background: #fff7ed;
+      border: 2px dashed #f97316;
+      color: #9a3412;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 6px;
+      font-size: 14px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      background: #fff7ed;
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid #fde047;
+      transition: transform 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9a3412;
+    }
+
+    footer span { color: #dc2626; }
+
+    /* HIỆU ỨNG HOA ĐÀO + CỜ */
+    .effects {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .fall {
+      position: absolute;
+      top: -40px;
+      font-size: 22px;
+      opacity: 0.8;
+      animation: fall 25s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #fde047;
+      font-family: 'Baloo 2';
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-family: 'Baloo 2';
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="effects">
+  <div class="fall" style="left:10%;">🌸</div>
+  <div class="fall" style="left:25%;">🇻🇳</div>
+  <div class="fall" style="left:40%;">🌸</div>
+  <div class="fall" style="left:55%;">⭐</div>
+  <div class="fall" style="left:70%;">🌸</div>
+  <div class="fall" style="left:85%;">🇻🇳</div>
+</div>
+
+<header>
+  <h1>Huỳnh Ngọc Như Ý</h1>
+  <p>Học sinh lớp 12D5 · Trường THPT Nguyễn Khuyến</p>
+  <div class="flag">🇻🇳 ⭐</div>
+</header>
+
+<nav>
+  <a href="#gioithieu">Giới thiệu</a>
+  <a href="#hocvan">Học vấn</a>
+  <a href="#sothich">Sở thích</a>
+  <a href="#duan">Hoạt động</a>
+  <a href="#chia-se">Chia sẻ</a>
+  <a href="#lienhe">Liên hệ</a>
+</nav>
+
+<section id="gioithieu">
+  <h2>👋 Giới thiệu</h2>
+  <p>Xin chào! Mình là <strong>Huỳnh Ngọc Như Ý</strong>, học sinh lớp 12D5 Trường THPT Nguyễn Khuyến.</p>
+</section>
+
+<section id="hocvan">
+  <h2>🎓 Học vấn</h2>
+  <ul>
+    <li>Trường: THPT Nguyễn Khuyến</li>
+    <li>Lớp: 12D5</li>
+    <li>Ước mơ: Trở thành người có ích cho xã hội</li>
+  </ul>
+</section>
+
+<section id="sothich">
+  <h2>💡 Âm nhạc / Sở thích / Thể loại phim</h2>
+  <div class="skills">
+    <span>Đọc tiểu thuyết</span>
+    <span>Chơi guitar</span>
+    <span>Nhạc nhẹ nhàng, dịu dàng</span>
+    <span>Màu sắc yêu thích: Đỏ & Vàng 🇻🇳</span>
+    <span>Phim: chính kịch, học đường</span>
+  </div>
+</section>
+
+<section id="duan">
+  <h2>🚀 Hoạt động</h2>
+  <div class="projects">
+    <div class="project">
+      <p>Tham gia hoạt động hội trại trường THPT NGUYỄN KHUYẾN ❤️💛</p>
+    </div>
+
+    <div class="project">
+      <h3>Thơ</h3>
+      <p>
+        Tết về ấm bếp khói lam,<br>
+        Mẹ lo nồi bánh, cha chăm cành đào.<br>
+        Con xa mấy nẻo lao đao,<br>
+        Nghe mùi hương Tết dạt dào nhớ quê.<br><br>
+        Ngoài kia pháo nổ rộn nhà,<br>
+        Trong lòng con thấy chan hòa bình yên.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="chia-se">
+  <h2>✍️ Chia sẻ về THPT Nguyễn Khuyến</h2>
+  <p>
+    THPT Nguyễn Khuyến là nơi lưu giữ những năm tháng thanh xuân đẹp nhất
+    của chúng mình. Thầy cô luôn tận tâm, kiên nhẫn và hết lòng vì học sinh,
+    không chỉ dạy kiến thức mà còn dạy cách sống và cách làm người. Bạn bè
+    lớp 12D5 thân thiện, đoàn kết và luôn giúp đỡ nhau trong học tập.
+    Mỗi ngày đến trường đều mang theo những tiếng cười và kỷ niệm đáng nhớ.
+    Mai này khi rời xa mái trường, chắc chắn ai cũng sẽ nhớ mãi
+    khoảng thời gian đẹp đẽ ấy.
+  </p>
+
+  <h3>✍️ Viết cảm nghĩ của bạn</h3>
+  <form>
+    <input type="text" placeholder="Tên của bạn">
+    <textarea rows="4" placeholder="Cảm nghĩ về THPT Nguyễn Khuyến..."></textarea>
+    <button type="submit">Gửi chia sẻ 🤍</button>
+  </form>
+</section>
+<title>Thời Khóa Biểu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 40px auto;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        caption {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<table>
+    <caption>THỜI KHÓA BIỂU</caption>
+   <tr>
+        <th>Tiết</th>
+        <th>Thứ 2</th>
+        <th>Thứ 3</th>
+        <th>Thứ 4</th>
+        <th>Thứ 5</th>
+        <th>Thứ 6</th>
+        <th>Thứ 7</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>HĐTNHN</td>
+        <td>Tin học</td>
+        <td>Ngữ văn</td>
+        <td>toán</td>
+        <td>GDKTPL</td>
+        <td>Địa lí</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>GDLSĐP</td> 
+        <td>Tin học</td>
+        <td>Ngữ văn</td>
+        <td>toán</td>
+        <td>GDKTPL</td>
+        <td>Địa lí</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>lịch sử</td>
+        <td>ngoại ngữ</td>
+        <td>GDTC</td>
+        <td>Ngoại ngữ</td>
+        <td>Lịch sử</td>
+        <td>văn</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>hóa</td>
+        <td>toán ht</td>
+        <td>toán</td>
+        <td>ngoại ngữ</td>
+        <td>văn ht</td>
+        <td>GDTC</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>hóa</td>
+        <td>toán ht</td>
+        <td>toán</td>
+        <td>ngữ văn</td>
+        <td>văn ht</td>
+        <td>HĐTN</td>
+    </tr>
+</table>
+
+</body>
+</html>
+<section id="lienhe">
+  <h2>📬 Liên hệ</h2>
+  <p>Email: chon@gmail.com</p>
+  <p>Facebook: facebook.com/chon</p>
+</section>
+
+<footer>
+  <p>Made with <span>❤️</span> by học sinh Việt Nam 🇻🇳</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>

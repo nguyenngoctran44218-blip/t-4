@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BÁO TƯỜNG XUÂN – HAPPY NEW YEAR</title>
+	<style>
+@keyframes lac{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(1deg);}
+    50%{transform:rotate(0deg);}
+    75%{transform:rotate(-1deg);}
+    100%{transform:rotate(0deg);}
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    font-family:"Times New Roman", serif;
+    background:#fff4db;
+}
+
+/* KHUNG BÁO TƯỜNG */
+.baotuong{
+    max-width:1000px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border:6px double #c0392b;
+    position:relative;
+    overflow:hidden;
+}
+
+/* TIÊU ĐỀ */
+h1{
+    text-align:center;
+    color:#c0392b;
+    font-size:42px;
+    margin-bottom:5px;
+}
+
+.ten{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#8e0000;
+    margin-bottom:25px;
+}
+
+/* LÌ XÌ */
+.lixi{
+    position:absolute;
+    font-size:45px;
+    animation:rung 1.5s infinite alternate;
+}
+.lixi.left{top:15px;left:15px;}
+.lixi.right{top:15px;right:15px;}
+
+@keyframes rung{
+    from{transform:rotate(-5deg);}
+    to{transform:rotate(5deg);}
+}
+
+/* CÂU ĐỐI TẾT */
+.caudoi{
+    position:absolute;
+    top:120px;
+    width:55px;
+    padding:15px 8px;
+    background:#c0392b;
+    color:gold;
+    font-weight:bold;
+    font-size:22px;
+    text-align:center;
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    border:3px solid gold;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    animation:nhun 2s infinite alternate;
+}
+.caudoi.left{left:-70px;}
+.caudoi.right{right:-70px;}
+
+@keyframes nhun{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+
+/* CHIA CỘT */
+.noidung{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:25px;
+}
+
+.khung{
+    border:3px solid #c0392b;
+    padding:15px;
+    background:#fffdf7;
+}
+
+.khung h2{
+    color:#8e0000;
+    border-bottom:2px solid #c0392b;
+    padding-bottom:5px;
+    margin-top:0;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+    text-align:justify;
+}
+
+/* BẢNG */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+th,td{
+    border:1px solid #333;
+    padding:8px;
+    text-align:center;
+}
+th{background:#f8d7da;}
+
+/* FORM */
+input,textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+    font-size:16px;
+}
+button{
+    background:#c0392b;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{background:#a93226;}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:25px;
+    font-style:italic;
+    color:#555;
+}
+
+/* HOA RƠI */
+.hoa{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    animation:roi linear infinite;
+    z-index:999;
+}
+@keyframes roi{
+    from{transform:translateY(0);}
+    to{transform:translateY(110vh);}
+}
+
+/* PHÁO HOA */
+.phaohoa{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:phao 2s infinite;
+}
+@keyframes phao{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+<div class="baotuong">
+
+<!-- CÂU ĐỐI TẾT -->
+<div class="caudoi left">Gia đình hòa thuận</div>
+<div class="caudoi right">Vạn sự hưng</div>
+
+<!-- LÌ XÌ -->
+<div class="lixi left">🧧</div>
+<div class="lixi right">🧧</div>
+
+<h1>🌸 CHÚC MỪNG NĂM MỚI 🌸</h1>
+<div class="ten">NGUYỄN HOÀNG KIM NGÂN – LỚP 12D5</div>
+
+<div class="noidung">
+
+<!-- CỘT TRÁI -->
+<div class="khung">
+<h2>Giới Thiệu Bản Thân</h2>
+<ul>
+<li><b>Họ và tên:</b> Nguyễn Hoàng Kim Ngân</li>
+<li><b>Ngày sinh:</b> 04 / 06 / 2008</li>
+<li><b>Cung hoàng đạo:</b> ♊ Song Tử ✨</li>
+<li><b>Lớp:</b> 12D5</li>
+<li><b>Trường:</b> THPT Nguyễn Khuyến</li>
+<li><b>Sở thích:</b> Nghe nhạc, nhảy múa, xem phim</li>
+</ul>
+</div>
+
+<!-- CỘT PHẢI -->
+<div class="khung">
+<h2>Tết – Nét Đẹp Truyền Thống Việt</h2>
+<p>
+Tết Nguyên Đán là dịp lễ thiêng liêng nhất của dân tộc Việt Nam.
+Đó là thời khắc đất trời giao hòa, gia đình sum vầy, con cháu quây quần
+bên mâm cơm ấm áp, cùng nhau trao gửi yêu thương và những lời chúc tốt đẹp
+cho một năm mới an khang, hạnh phúc.
+</p>
+</div>
+
+</div>
+
+<!-- THỜI KHÓA BIỂU -->
+<div class="khung" style="margin-top:25px;">
+<h2>Thời Khóa Biểu Lớp 12D5</h2>
+<table>
+<tr><th>Thứ</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th></tr>
+<tr><td>2</td><td>Chào cờ</td><td>Văn</td><td>Sử</td><td>Hóa</td><td>Hóa</td></tr>
+<tr><td>3</td><td>Tin</td><td>Tin</td><td>Anh</td><td>Toán</td><td>Toán</td></tr>
+<tr><td>4</td><td>Văn</td><td>Văn</td><td>TD</td><td>Toán</td><td>Toán</td></tr>
+<tr><td>5</td><td>Toán</td><td>Toán</td><td>Anh</td><td>Anh</td><td>Văn</td></tr>
+<tr><td>6</td><td>GDKTPL</td><td>GDKTPL</td><td>Sử</td><td>Văn</td><td>Văn</td></tr>
+<tr><td>7</td><td>Địa</td><td>Địa</td><td>Văn</td><td>TD</td><td>SHL</td></tr>
+</table>
+</div>
+
+<!-- GÓC NHẮN GỬI -->
+<div class="khung" style="margin-top:25px;">
+<h2>Góc Nhắn Gửi Yêu Thương</h2>
+<form onsubmit="gui();return false;">
+<input type="text" placeholder="Họ và tên" required>
+<textarea rows="4" placeholder="Viết lời chúc Tết tại đây..." required></textarea>
+<button>Gửi lời chúc 🧧</button>
+</form>
+</div>
+
+<div class="footer">
+— Xuân yêu thương • Tết sum vầy • Năm mới bình an —
+</div>
+
+</div>
+
+<!-- HOA RƠI -->
+<div class="hoa" style="left:15%;animation-duration:7s;">🌸</div>
+<div class="hoa" style="left:35%;animation-duration:9s;">🌼</div>
+<div class="hoa" style="left:60%;animation-duration:6s;">🌸</div>
+<div class="hoa" style="left:80%;animation-duration:8s;">🌼</div>
+
+<!-- PHÁO HOA -->
+<div class="phaohoa" style="top:20%;left:10%;"></div>
+<div class="phaohoa" style="top:30%;left:85%;animation-delay:1s;"></div>
+
+<script>
+function gui(){
+    alert("🎉 Lời chúc của bạn đã được gửi! Chúc mừng năm mới 🎉");
+}
+</script>
+
+</head>
+<body>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Nguyễn Yến Nhi - Góc nhỏ 12D5 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Biến màu sắc pastel ngọt ngào */
+        :root {
+            --pink-light: #ffccd5;
+            --pink-medium: #ffb3c1;
+            --pink-dark: #ff8fa3;
+            --purple-light: #e0baff;
+            --blue-light: #bde0fe;
+            --yellow-light: #fffacd;
+            --text-dark: #333;
+            --text-light: #fefefe;
+            --glass-bg: rgba(255, 255, 255, 0.6); /* Nền kính mờ nhẹ nhàng */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--blue-light) 0%, var(--purple-light) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden; /* Tránh scroll ngang */
+            position: relative;
+        }
+
+        /* Hiệu ứng lấp lánh (sparkles) */
+        .sparkle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle-float 3s ease-in-out infinite;
+            pointer-events: none; /* Không cản trở click */
+        }
+
+        @keyframes sparkle-float {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+
+        /* Container chính với hiệu ứng Glassmorphism cải tiến */
+        .cute-glass-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.7); /* Viền rõ hơn, lung linh hơn */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+            animation: popIn 1s ease-out forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Tiêu đề chính "Yến Nhi" với font Pacifico và màu sắc gradient */
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.8rem;
+            text-align: center;
+            background: linear-gradient(45deg, var(--pink-dark), var(--pink-medium));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Bóng mờ nhẹ */
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* Tiêu đề các phần */
+        h2 {
+            border-bottom: 3px dashed var(--pink-light); /* Đường kẻ dash dễ thương */
+            padding-bottom: 10px;
+            margin-top: 40px;
+            color: var(--pink-dark);
+            text-align: center;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        h2 i {
+            margin-right: 10px;
+            color: var(--pink-medium);
+        }
+
+        /* Bảng thông tin cá nhân và thời khóa biểu */
+        .info-table, .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin: 25px 0;
+            background: white; /* Nền trắng tinh khôi */
+        }
+
+        .info-table th, .schedule-table th {
+            background: linear-gradient(45deg, var(--pink-medium), var(--pink-light));
+            color: var(--text-dark);
+            text-align: center;
+            padding: 18px 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-bottom: 1px solid var(--pink-light);
+        }
+
+        .info-table td, .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px dashed var(--pink-light); /* Đường kẻ dash */
+            text-align: center;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .info-table td:first-child {
+            font-weight: 600;
+            width: 25%;
+            background-color: var(--yellow-light); /* Tô màu nhẹ cho cột tiêu đề */
+        }
+
+        /* Hiệu ứng hover cho bảng thời khóa biểu */
+        .schedule-table tr:hover td {
+            background-color: var(--pink-light);
+            transform: scale(1.01);
+        }
+
+        /* Sở thích với icon và hiệu ứng dễ thương */
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .hobby-item {
+            background: var(--yellow-light);
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, background-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hobby-item i {
+            font-size: 2.5rem;
+            color: var(--pink-dark);
+            margin-bottom: 10px;
+            animation: bounce 1s infinite alternate; /* Hiệu ứng nảy */
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        .hobby-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            background-color: var(--pink-light);
+            color: var(--text-dark);
+        }
+
+        /* Form liên hệ dễ thương */
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--pink-medium);
+            background: rgba(255, 255, 255, 0.8);
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 8px rgba(255, 143, 163, 0.4);
+        }
+
+        .contact-form textarea { grid-column: span 2; resize: vertical; min-height: 100px;}
+
+        .btn-submit-cute {
+            grid-column: span 2;
+            padding: 15px 25px;
+            background: linear-gradient(45deg, var(--pink-dark), var(--pink-medium));
+            color: var(--text-light);
+            border: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-submit-cute i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .btn-submit-cute:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(255, 143, 163, 0.4);
+        }
+
+        .footer-cute {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #777;
+            padding-top: 20px;
+            border-top: 1px dashed var(--pink-light);
+        }
+
+        /* Responsive cho mobile */
+        @media (max-width: 768px) {
+            .cute-glass-container { padding: 20px; }
+            .main-title { font-size: 2.8rem; }
+            .subtitle { font-size: 1rem; }
+            h2 { font-size: 1.5rem; }
+            .hobby-grid { grid-template-columns: 1fr; }
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-form textarea, .btn-submit-cute { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const numSparkles = 20;
+            const body = document.body;
+            for (let i = 0; i < numSparkles; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = `${Math.random() * 100}vw`;
+                sparkle.style.top = `${Math.random() * 100}vh`;
+                sparkle.style.width = `${Math.random() * 5 + 3}px`;
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.animationDelay = `${Math.random() * 3}s`;
+                body.appendChild(sparkle);
+            }
+        });
+    </script>
+
+    <div class="cute-glass-container">
+        <h1 class="main-title">Nguyễn Yến Nhi</h1>
+        <span class="subtitle">🌸 Góc nhỏ 12D5 • Niên khóa 2023-2026 🌸</span>
+
+        <h2><i class="fas fa-heart"></i> Giới thiệu về Nhi</h2>
+        <table class="info-table">
+            <tr>
+                <td>Tên yêu thương</td>
+                <td><strong>Nhi Nhi</strong></td>
+            </tr>
+            <tr>
+                <td>Châm ngôn sống</td>
+                <td style="font-style: italic; color: #666;">"Luôn nở nụ cười và tin vào điều kỳ diệu." ✨</td>
+            </tr>
+            <tr>
+                <td>Lời ngỏ dễ thương</td>
+                <td>Hí lu các bạn\! Chào mừng đến với trang cá nhân "siêu to khổng lồ" của tớ nè. Mong mọi người có những phút giây thật vui vẻ nhé.</td>
+            </tr>
+            <tr>
+                <td>Lời chúc ngọt ngào</td>
+                <td>Chúc các sĩ tử 2k8 của chúng ta sẽ "vượt vũ môn" thành công rực rỡ, đậu vào trường mơ ước nha\! Fighting\~ 🎉</td>
+            </tr>
+        </table>
+
+        <h2><i class="fas fa-star"></i> Sở thích của Nhi</h2>
+        <div class="hobby-grid">
+            <div class="hobby-item">
+                <i class="fas fa-book-open"></i> Đọc truyện tranh
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-palette"></i> Vẽ vời lung tung
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-music"></i> Nghe nhạc chill
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-utensils"></i> Khám phá đồ ăn vặt
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-laptop-code"></i> Tự học code web
+            </div>
+        </div>
+        <br>
+        <div class="hobby-grid">
+            <div class="hobby-item">
+                <i class="fas fa-camera-retro"></i> Chụp ảnh "sống ảo"
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-cookie-bite"></i> Làm bánh ngọt
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-mug-hot"></i> Uống trà sữa mỗi chiều
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-cloud"></i> Ngắm mây trời
+            </div>
+        </div>
+
+        <h2><i class="fas fa-calendar-alt"></i> Thời khóa biểu "siêu cute"</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                <tr>
+                    <th style="background: var(--accent);">Tiết</th>
+                    <th>Thứ 2</th>
+                    <th>Thứ 3</th>
+                    <th>Thứ 4</th>
+                    <th>Thứ 5</th>
+                    <th>Thứ 6</th>
+                    <th>Thứ 7</th>
+                </tr>
+            </thead>
+            <tbody>
+              <tr>
+                    <td style="font-weight: bold; background: rgba(0,0,0,0.05);">1</td>
+                    <td>HĐTN-HN</td>
+                    <td>TIN</td>
+                    <td>VĂN</td>
+                    <td>TOÁN</td>
+                    <td>GDKTPL</td>
+                    <td>ĐỊA</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; background: rgba(0,0,0,0.05);">2</td>
+                    <td>GD LSĐP</td>
+                    <td>TIN</td>
+                    <td>VĂN</td>
+                    <td>TOÁN</td>
+                    <td>GDKTPL</td>
+                    <td>ĐỊA</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; background: rgba(0,0,0,0.05);">3</td>
+                    <td>SỬ</td>
+                    <td>ANH</td>
+                    <td>THỂ DỤC</td>
+                    <td>ANH</td>
+                    <td>SỬ</td>
+                    <td>VĂN</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; background: rgba(0,0,0,0.05);">4</td>
+                    <td>HÓA</td>
+                    <td>TOÁN</td>
+                    <td>TOÁN</td>
+                    <td>ANH</td>
+                    <td>VĂN</td>
+                    <td>THỂ DỤC</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; background: rgba(0,0,0,0.05);">5</td>
+                    <td>HÓA</td>
+                    <td>TOÁN</td>
+                    <td>TOÁN</td>
+                    <td>VĂN</td>
+                    <td>VĂN</td>
+                    <td>HĐTN-HN</td>
+            </tbody>
+        </table>
+
+        <h2><i class="fas fa-envelope-open-text"></i> Gửi lời nhắn cho Nhi</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Tên bạn là gì? (bắt buộc)" required>
+            <input type="email" placeholder="Email của bạn nè (bắt buộc)" required>
+            <input type="tel" placeholder="Số điện thoại (nếu có)">
+            <input type="text" placeholder="Địa chỉ (nếu muốn chia sẻ)">
+            <textarea rows="5" placeholder="Viết lời chúc, lời tâm sự hoặc bất cứ điều gì bạn muốn gửi cho Nhi nhé!"></textarea>
+            <button type="button" class="btn-submit-cute" onclick="alert('Yay! Cảm ơn bạn đã gửi lời nhắn siêu dễ thương cho Nhi nhé! Nhi sẽ đọc liền đây!')">
+                <i class="fas fa-paper-plane"></i> GỬI TIN NHẮN 💌
+            </button>
+        </form>
+
+        <p class="footer-cute">
+            Made with lots of 💖 by <strong>Nguyễn Yến Nhi 12D5</strong> | Special thanks to AI-chan ✨
+        </p>
+    </div>
+
+</body>
+</html>

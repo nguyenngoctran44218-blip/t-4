@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Báo Tường Xuân</title>
+
+<style>
+body {
+margin: 0;
+font-family: "Times New Roman", serif;
+background: #fff8f0;
+color: #4a0000;
+overflow-x: hidden;
+}
+
+/* ===== INTRO ĐỎ LOANG ===== */
+#intro {
+position: fixed;
+inset: 0;
+width: 100vw;
+height: 100vh;
+background: radial-gradient(circle at top,
+#ffd6d6,
+#cc0000,
+#8b0000
+);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+text-align: center;
+}
+
+#intro h1 {
+font-size: 60px;
+letter-spacing: 5px;
+color: #000;
+animation: slideDown 1.5s ease;
+}
+
+#intro p {
+font-size: 22px;
+font-style: italic;
+color: #000;
+animation: fadeIn 2.5s ease;
+}
+
+#enterBtn {
+margin-top: 30px;
+padding: 14px 36px;
+font-size: 18px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+background: #fff;
+color: #8b0000;
+animation: fadeIn 3s ease;
+}
+
+@keyframes slideDown {
+from { transform: translateY(-60px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* ===== KHUNG BÁO ===== */
+.container {
+width: 90%;
+margin: 40px auto;
+background: #ffffff;
+padding: 40px;
+border: 8px double #8b0000;
+box-shadow: 0 0 25px rgba(139,0,0,0.3);
+position: relative;
+z-index: 10;
+}
+
+/* TIÊU ĐỀ */
+.header {
+text-align: center;
+margin-bottom: 35px;
+}
+
+.header h1 {
+font-size: 52px;
+color: #8b0000;
+letter-spacing: 4px;
+}
+
+.header p {
+font-size: 20px;
+font-style: italic;
+}
+
+/* BỐ CỤC */
+.content {
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 30px;
+}
+
+.section {
+margin-bottom: 35px;
+}
+
+.section h2 {
+color: #7a0000;
+border-left: 8px solid #8b0000;
+padding-left: 12px;
+margin-bottom: 10px;
+}
+
+p, li {
+font-size: 18px;
+line-height: 1.8;
+}
+
+/* BẢNG */
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th, td {
+border: 2px solid #8b0000;
+padding: 8px;
+text-align: center;
+}
+
+th {
+background: #8b0000;
+color: white;
+}
+
+/* FORM */
+input, textarea {
+width: 100%;
+padding: 8px;
+margin-top: 8px;
+border: 2px solid #8b0000;
+}
+
+button {
+background: #8b0000;
+color: white;
+padding: 10px 30px;
+border: none;
+border-radius: 20px;
+cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+text-align: center;
+margin-top: 45px;
+font-style: italic;
+color: #6a0000;
+}
+
+/* ===== HIỆU ỨNG RƠI ===== */
+.falling {
+position: fixed;
+top: -50px;
+font-size: 26px;
+animation: fall linear forwards;
+pointer-events: none;
+z-index: 1;
+}
+
+@keyframes fall {
+to {
+transform: translateY(110vh) rotate(360deg);
+opacity: 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+<h1>🏮 BÁO TƯỜNG XUÂN 🏮</h1>
+<p>Xuân về – Gắn kết yêu thương</p>
+<button id="enterBtn" onclick="enterSite()">Vào báo tường</button>
+</div>
+
+<div class="container">
+
+<div class="header">
+<h1>🏮 BÁO TƯỜNG XUÂN 🏮</h1>
+<p>Chủ đề: Xuân về – Gắn kết yêu thương</p>
+<p><strong>Vương Nguyễn Kiều Nga – Lớp 12D5</strong></p>
+</div>
+
+<div class="content">
+
+<div>
+<div class="section">
+<h2>🌸 Lời Ngỏ</h2>
+<p>
+Mùa xuân là mùa của yêu thương, sum họp và khởi đầu mới.
+Báo tường này là nơi em gửi gắm những cảm xúc chân thành
+về gia đình, mái trường và quãng đời học sinh đáng nhớ.
+</p>
+</div>
+
+<div class="section">
+<h2>🎨 Góc Sở Thích</h2>
+<ul>
+<li>Nghe nhạc để thư giãn tinh thần</li>
+<li>Đọc sách, mở rộng kiến thức</li>
+<li>Rèn luyện thể thao nâng cao sức khỏe</li>
+<li>Dành thời gian cho gia đình và bạn bè</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>📅  Góc Học Tập </h2>
+<table>
+<tr><th>Ngày</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th></tr>
+<tr><td>Thứ 2</td><td>Chào cờ</td><td>GD LS&ĐP</td><td>Lịch sử</td><td>Hóa học</td><td>Hóa học</td></tr>
+<tr><td>Thứ 3</td><td>Tin học</td><td>Tin học</td><td>Ngoại ngữ</td><td>Toán HT</td><td>Toán HT</td></tr>
+<tr><td>Thứ 4</td><td>Ngữ văn</td><td>Ngữ văn</td><td>GDTC</td><td>Toán</td><td>Toán</td></tr>
+<tr><td>Thứ 5</td><td>Toán</td><td>Toán</td><td>Ngoại ngữ</td><td>Ngoại ngữ</td><td>Ngữ văn</td></tr>
+<tr><td>Thứ 6</td><td>GD KT&PL</td><td>GD KT&PL</td><td>Lịch sử</td><td>Văn HT</td><td>Văn HT</td></tr>
+<tr><td>Thứ 7</td><td>Địa lý</td><td>Địa lý</td><td>Ngữ văn</td><td>GDTC</td><td>Sinh hoạt</td></tr>
+</table>
+</div>
+</div>
+
+<div>
+<div class="section">
+<h2>🏮 Thơ Xuân</h2>
+<p><i>Xuân về hoa nở trước hiên<br>Gia đình sum họp, ấm êm nghĩa tình.</i></p>
+</div>
+
+<div class="section">
+<h2>✒️ Câu Đối Tết</h2>
+<p><i>Phúc lộc đầy nhà xuân thịnh vượng<br>Bình an khắp nẻo Tết an khang.</i></p>
+</div>
+
+<div class="section">
+<h2>🌿 Danh Ngôn Ngày Xuân</h2>
+<p><i>“Giữ trong tim một mùa xuân ấm áp, cuộc đời sẽ chẳng khi nào thiếu nắng.”</i></p>
+</div>
+
+<div class="section">
+<h2>📔 Góc Lưu Bút – Góp Ý</h2>
+<form>
+<label>Họ tên:</label>
+<input type="text" placeholder="Nhập họ tên">
+<label>Cảm nhận:</label>
+<textarea rows="4" placeholder="Gửi lời lưu bút cho báo tường"></textarea>
+<button type="submit">Gửi</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+🌺 Báo tường Xuân – Nơi lưu giữ yêu thương 🌺
+</div>
+
+</div>
+
+<script>
+function enterSite() {
+document.getElementById("intro").style.display = "none";
+}
+
+const icons = ["🌸","🌼","🏮","🧧"];
+function createFalling() {
+const item = document.createElement("div");
+item.className = "falling";
+item.innerText = icons[Math.floor(Math.random() * icons.length)];
+item.style.left = Math.random() * 100 + "vw";
+item.style.animationDuration = (6 + Math.random() * 4) + "s";
+item.style.fontSize = (20 + Math.random() * 15) + "px";
+document.body.appendChild(item);
+setTimeout(() => item.remove(), 10000);
+}
+setInterval(createFalling, 300);
+</script>
+
+</body>
+</html>
